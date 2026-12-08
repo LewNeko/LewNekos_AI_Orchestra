@@ -8,3 +8,6 @@ Documentation/MCP Client for ollama.md
 The_Voice/*
 otherwork/*
 The_Image/*
+.agents/skills/skill-creator/*
+MCP/*
+.agents/skills/Web_Scraper/*
