@@ -1,9 +1,9 @@
-# The_Auditor Skill
+---
+name: the-auditor
+description: `The_Auditor` is the reconciliation and validation layer for the Document Intelligence Orchestra. Its intended role is to aggregate evidence across chunks and processing runs into a durable **canonical FactHistory**, resolving state over time: *"Does the claim established in Chunk 42 supersede the one in Chunk 17?"*
+---
 
->**Status: adapter is in place, deep temporal reasoning is still under development.** The code that ships today (`The_Auditor/auditor_service.py`) is an async adapter that (a) computes a shallow conflict list, (b) emits a `AUDITOR_CONFLICT_DETECTED` event when one exists, (c) delegates the actual canonical decision to a caller-supplied `CanonicalDecider` callable, and (d) records a lightweight audit reference in `RuntimeState`. The rich cross-chunk supersession model (same / supersedes / contradicts / unrelated / needs_review) is still on the readmap and is not yet encoded as data structures in this package.
-
-## Overview
-`The_Auditor` is the reconciliation and validation layer for the Document Intelligence Orchestra. Its intended role is to aggregate evidence across chunks and processing runs into a durable **canonical FactHistory**, resolving state over time: *"Does the claim established in Chunk 42 supersede the one in Chunk 17?"*
+>**Status: adapter is in place, deep temporal reasoning is still under development.** The code that ships today (`The_Auditor/auditor_service.py`) is an async adapter that (a) computes a shallow conflict list, (b) emits a `AUDITOR_CONFLICT_DETECTED` event when one exists, (c) delegates the actual canonical decision to a caller-supplied `CanonicalDecider` callable, and (d) records a lightweight audit reference in `RuntimeState`. The rich cross-chunk supersession model (same / supersedes / contradicts / unrelated / needs_review) is still on the roadmap and is not yet encoded as data structures in this package.
 
 ## What exists today (source of truth)
 - **File**: `The_Auditor/auditor_service.py` &rightarrow; class `AuditorService`.

@@ -1,7 +1,7 @@
-# Knowledge Service Skill
-
-## Overview 
-`knowledge_service` (top-level `knowledge_service.py`, class `knowledgeService`) is the retrieval facade for the entire system. Its core philosophy &ndash; stated in the module docstring and enforced in the code &ndash; is to **provide context and access to information without ever designating "canonical facts" inside the service itself**. Canonicalization is the Auditor's job; this module only assembles context.
+---
+name: knowledge-service
+description: `knowledge_service` (top-level `knowledge_service.py`, class `knowledgeService`) is the retrieval facade for the entire system. Its core philosophy &ndash; stated in the module docstring and enforced in the code &ndash; is to **provide context and access to information without ever designating "canonical facts" inside the service itself**. Canonicalization is the Auditor's job; this module only assembles context.
+---
 
 ## Source of truth
 - **File**: `knowledge_service.py` &rightarrow; class `KnowledgeService` and protocol `FactHistoryRepository`.

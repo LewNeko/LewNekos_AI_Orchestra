@@ -1,7 +1,7 @@
-# The_Orchestrator Skill
-
-## Overview
-`The_Orchestrator` is the central agent loop of the repository. It manages the interaction between the user, the model backend, the tools, and (indirectly) the speciailized agents in `The_Reader`, `The_Chunker`, and `The_Auditor`, and `knowledge_service`.
+---
+name: the-orchestrator
+description: `The_Orchestrator` is the central agent loop of the repository. It manages the interaction between the user, the model backend, the tools, and (indirectly) the speciailized agents in `The_Reader`, `The_Chunker`, and `The_Auditor`, and `knowledge_service`.
+---
 
 It is a python package.
 

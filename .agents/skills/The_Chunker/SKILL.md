@@ -1,8 +1,8 @@
-# The_Chunker Skill
+---
+name: the-chunker
+description: `The_Chunker` is the document ingestion and chunking boundary for the Orchestra. It bridges the gap between raw, unstructured document files and the structures `Chunk` objects consumed by the rest of the system. It leverages the `docling` library for structural parsing and hybrid chunking for bounded segments.
+---
 > Note: expected to have relations with `Web_Scraper` later on. It'll be the ingestion source for HTML/web documents, and the chunker will own the bounded-structure boundary the rest of the pipeline consumes. 
-
-## Overview
-`The_Chunker` is the document ingestion and chunking boundary for the Orchestra. It bridges the gap between raw, unstructured document files and the structures `Chunk` objects consumed by the rest of the system. It leverages the `docling` library for structural parsing and hybrid chunking for bounded segments.
 
 ## Source of truth
 - **File**: `The_Chunker/chunker.py` &rightarrow; `DocumentChunker` and the frozen `Chunk` dataclass.

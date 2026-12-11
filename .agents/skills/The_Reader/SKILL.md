@@ -1,7 +1,7 @@
-# The_Reader Skill
-
-## Overview
-`The_Reader` is the primary engine for local fact verification within the Document Intelligence Orchestra. It transforms a raw document chunk and a checklist question into a verified, traceable chain of evidence and claims.
+---
+name: the-reader
+description: `The_Reader` is the primary engine for local fact verification within the Document Intelligence Orchestra. It transforms a raw document chunk and a checklist question into a verified, traceable chain of evidence and claims.
+---
 
 ## Current Status
 Implemented. `The_Reader` is the most substantially complete agent in the repository. It is invokved through `The_Reader/reader_service.py` (async adapter) and the per-entry pipeline in `The_Reader/reader_pipeline.py::process_entry`.

@@ -1,9 +1,10 @@
-# Code Review Skill
+---
+name: code-review
+description: This skill provides a structured framework for review a code diff using a multi-agent pattern: one specialist agent per concern (security, performance, readability, logic, ...), each in its own isolated context, followed by a validator pass that only sees the specialists' outputs (not the diff) and flags gaps.
+
+---
 
 > **Status: prototype.** The single-file orchestrator `codeReader.py` exists and runs against a local Ollama model, but the `agents/` folder doesn't exist yet. There's also no `sample.diff` committed. To use it today you must create both before invoking the script.
-
-## Overview
-This skill provides a structured framework fr review a code diff using a multi-agent pattern: one specialist agent per concern (security, performance, readability, logic, ...), each in its own isolated context, followed by a validator pass that only sees the specialists' outputs (not the diff) and flags gaps.
 
 ## Components
 - `codeReader.py`: The core engine that reads the diff, invokes specialist agents, and aggregates their findings.
