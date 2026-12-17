@@ -63,12 +63,7 @@ class LiveRenderer:
             return
         # A transient status shows "thinking..." while we wait for the first
         # token (which can take a while on a big local model). 
-        if self.status is None:
-            self.status = Status("model is thinking...", spinner=self.spinner, console=console)
-        if self.status.start: #qwen wrote if self.status.is_started for some reason
-            #noticed that self.live.is_started is a thing my linter accepted, hallucination?
-            with suppress(Exception):
-                self.status.stop()
+        self.stop_status()
         self.live = Live(
             self.tail(), #changed from self.body()
             console=console,
@@ -81,14 +76,18 @@ class LiveRenderer:
         self.started = True
 
     def stop_live(self) -> None:
-        if self.status is not None and self.status.start:
-            with suppress(Exception):
-                self.status.stop()
-        if self.live is not None and self.live.start:
+        self.stop_status()
+        if self.live is not None and self.live.is_started:
             with suppress(Exception):
                 self.live.stop()
         self.live = None
         self.started = False
+
+    def stop_status(self) -> None:
+        if self.status is not None:
+            with suppress(Exception):
+                self.status.stop()
+            self.status = None
 
     # public API
 
@@ -101,21 +100,16 @@ class LiveRenderer:
         if self.live is not None:
             self.live.update(self.tail()) #changed from self.live.update(self.body())
 
-
     def on_thinking(self) -> None:
         """Called before a model request so the spinner appears immediately."""
-        if self.live is None:
-            if self.status is None:
-                self.status = Status("model is thinking…", spinner=self.spinner, console=console)
-            if not self.status.start:
-                self.status.start()
+        if self.live is None and self.status is None:
+            self.status = Status("model is thinking…", spinner=self.spinner, console=console)
+            self.status.start()
 
     def on_idle(self) -> None:
         """Called when we are about to do something else (tool call) — stop spinner."""
-        if self.status is not None and self.status.start:
-            with suppress(Exception):
-                self.status.stop()
-        # keep the live buffer intact; we resume if more tokens arrive
+        self.stop_status()
+        
 
     def finalize(self, full_text: str | None = None) -> None:
         """

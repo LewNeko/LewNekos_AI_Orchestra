@@ -18,7 +18,7 @@ from rich.console import Console
 from rich.markdown import Markdown
 from rich.text import Text
 from rich.panel import Panel
-
+from rich.markup import escape
 #qwen explains that this is one shared console for the whole session.
 # and that highlight=False keeps plain code/paths from getting surprise 
 # keyword-highlighting on top of our own markdown styling. 
@@ -70,9 +70,9 @@ def render_tool_call(name: str,
         args_repr += ", ..."
     label = f"tool: {name}({args_repr})" if args else f"tool: {name}()"
     if blocked:
-        console.print(f" [bold red] blocked[/] [dim]{label}[/]")
+        console.print(f" [bold red] blocked[/] [dim]{escape(label)}[/]")
     else:
-        console.print(f" [bold cyan] step {step}[/] [dim]{label}[/]")
+        console.print(f" [bold cyan] step {step}[/] [dim]{escape(label)}[/]")
 
 def render_tool_result(result: str,
                         blocked: bool = False) -> None:
@@ -90,11 +90,11 @@ def render_tool_result(result: str,
     if len(result) > limit:
         result = result[:limit] + "..."
     prefix = " blocked " if blocked else " passed "
-    console.print(f" [green]{prefix}[/][dim]{result}[/]")
+    console.print(f" [green]{escape(prefix)}[/][dim]{escape(result)}[/]")
 
 def render_notice(message: str) -> None:
     """Render a notice message."""
-    console.print(f" [magenta]...[/] [dim]{message}[/]")
+    console.print(f" [magenta]...[/] [dim]{escape(message)}[/]")
 
 def render_stopped(step: int) -> None:
     """Render a stopped message."""
@@ -131,7 +131,7 @@ def render_error(exc: BaseException) -> None:
     """Render an error message."""
     console.print(
         Panel(
-            f"\n[bold red]{type(exc).__name__}[/]: {exc}",
+            f"\n[bold red]{type(exc).__name__}[/]: {escape(str(exc))}",
             title="error",
             border_style="red",
             expand=False,
